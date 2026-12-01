@@ -7,6 +7,7 @@ import type { Lang } from "../types";
 
 export default function Contact({ lang }: { lang: Lang }) {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [serverError, setServerError] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
 
   useEffect(() => {
@@ -18,13 +19,20 @@ export default function Contact({ lang }: { lang: Lang }) {
     const form = e.currentTarget;
     const body = Object.fromEntries(new FormData(form));
     setStatus("sending");
+    setServerError(null);
     try {
       const r = await fetch(`${API}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!r.ok) throw new Error();
+      if (!r.ok) {
+        const errData = (await r.json().catch(() => null)) as { error?: string } | null;
+        if (errData?.error) {
+          setServerError(errData.error);
+        }
+        throw new Error(errData?.error || "Request failed");
+      }
       setStatus("ok");
       form.reset();
     } catch {
@@ -155,7 +163,7 @@ export default function Contact({ lang }: { lang: Lang }) {
             )}
             {status === "error" && (
               <p role="alert" style={{ margin: 0, color: "var(--rose)", fontSize: "14px" }}>
-                {uiCopy.contact.errMsg[lang]}
+                {serverError ?? uiCopy.contact.errMsg[lang]}
               </p>
             )}
           </form>
