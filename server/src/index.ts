@@ -6,7 +6,30 @@ import nodemailer from "nodemailer";
 dotenv.config();
 
 const app = express();
-app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? "*" }));
+const rawCorsOrigins = (process.env.CORS_ORIGIN ?? "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+const vercelOriginPattern = /^https:\/\/portfolio-[a-z0-9-]+\.vercel\.app$/i;
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        rawCorsOrigins.length === 0 ||
+        rawCorsOrigins.includes("*") ||
+        rawCorsOrigins.includes(origin) ||
+        vercelOriginPattern.test(origin)
+      ) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
+  })
+);
 app.use(express.json());
 
 import { projects, experience, certifications } from "./data";
@@ -34,10 +57,18 @@ app.post("/api/contact", async (req, res) => {
     timeZone: "Africa/Casablanca",
   });
 
+  if (!process.env.MAIL_USER || !process.env.MAIL_PASS) {
+    console.error("[Contact] MAIL_USER ou MAIL_PASS manquant.");
+    return res.status(500).json({ error: "Configuration email manquante sur le serveur." });
+  }
+
   try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
 
     // 1. Email professionnel envoyé à Lamyae Misbah

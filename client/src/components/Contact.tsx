@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 import { API } from "../api";
@@ -8,6 +8,10 @@ import type { Lang } from "../types";
 export default function Contact({ lang }: { lang: Lang }) {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+
+  useEffect(() => {
+    fetch(`${API}/api/health`).catch(() => {});
+  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
