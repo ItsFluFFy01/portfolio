@@ -63,10 +63,11 @@ async function sendViaBrevo(payload: {
   textContent: string;
   htmlContent: string;
 }) {
+  const apiKey = (process.env.BREVO_API_KEY ?? "").trim();
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      "api-key": process.env.BREVO_API_KEY ?? "",
+      "api-key": apiKey,
       "Content-Type": "application/json",
       Accept: "application/json",
     },
@@ -75,13 +76,57 @@ async function sendViaBrevo(payload: {
 
   if (!response.ok) {
     const details = await response.text().catch(() => "");
-    throw new Error(`Brevo API ${response.status}: ${details}`);
+    const err = new Error(`Brevo API ${response.status}: ${details}`) as Error & { code?: string };
+    err.code = `BREVO_${response.status}`;
+    throw err;
   }
 }
 
 app.get("/api/mail-check", async (_req, res) => {
-  if (process.env.BREVO_API_KEY && process.env.MAIL_USER) {
-    return res.json({ ok: true, provider: "brevo-http" });
+  const brevoKey = (process.env.BREVO_API_KEY ?? "").trim();
+  const mailUser = (process.env.MAIL_USER ?? "").trim();
+
+  if (brevoKey && mailUser) {
+    try {
+      const [accRes, sendersRes] = await Promise.all([
+        fetch("https://api.brevo.com/v3/account", { headers: { "api-key": brevoKey, Accept: "application/json" } }),
+        fetch("https://api.brevo.com/v3/senders", { headers: { "api-key": brevoKey, Accept: "application/json" } }),
+      ]);
+      const accBody = await accRes.json().catch(() => null);
+      const sendersBody = (await sendersRes.json().catch(() => null)) as {
+        senders?: Array<{ email?: string; active?: boolean }>;
+      } | null;
+
+      if (!accRes.ok) {
+        return res.status(500).json({
+          ok: false,
+          provider: "brevo-http",
+          code: `BREVO_AUTH_${accRes.status}`,
+          message: accBody?.message ?? "Brevo API key rejected",
+        });
+      }
+
+      const senders = (sendersBody?.senders ?? []).map((s) => ({
+        email: s.email,
+        active: s.active,
+      }));
+
+      return res.json({
+        ok: true,
+        provider: "brevo-http",
+        mailUser,
+        senders,
+        senderMatched: senders.some((s) => s.email?.toLowerCase() === mailUser.toLowerCase() && s.active),
+      });
+    } catch (err) {
+      const e = err as { message?: string };
+      return res.status(500).json({
+        ok: false,
+        provider: "brevo-http",
+        code: "BREVO_FETCH_ERROR",
+        message: e.message ?? "Unknown fetch error",
+      });
+    }
   }
   if (!process.env.MAIL_USER || !process.env.MAIL_PASS) {
     return res.status(500).json({ ok: false, code: "MISSING_ENV", message: "MAIL_USER or MAIL_PASS missing" });
@@ -120,7 +165,11 @@ app.post("/api/contact", async (req, res) => {
     timeZone: "Africa/Casablanca",
   });
 
-  if (!process.env.MAIL_USER || (!process.env.MAIL_PASS && !process.env.BREVO_API_KEY)) {
+  const mailUser = (process.env.MAIL_USER ?? "").trim();
+  const brevoKey = (process.env.BREVO_API_KEY ?? "").trim();
+  const mailPass = (process.env.MAIL_PASS ?? "").trim();
+
+  if (!mailUser || (!mailPass && !brevoKey)) {
     console.error("[Contact] MAIL_USER ou credentials email manquants.");
     return res.status(500).json({ error: "Configuration email manquante sur le serveur." });
   }
@@ -134,20 +183,20 @@ app.post("/api/contact", async (req, res) => {
   const confirmHtml = getSenderConfirmationEmailHtml({ name, email, message }, formattedDate);
 
   try {
-    if (process.env.BREVO_API_KEY) {
+    if (brevoKey) {
       await Promise.all([
         sendViaBrevo({
-          sender: { name: `Portfolio - ${name}`, email: process.env.MAIL_USER },
-          to: [{ email: process.env.MAIL_USER, name: "Lamyae Misbah" }],
+          sender: { name: `Portfolio - ${name}`, email: mailUser },
+          to: [{ email: mailUser, name: "Lamyae Misbah" }],
           replyTo: { email, name },
           subject: adminSubject,
           textContent: adminText,
           htmlContent: adminHtml,
         }),
         sendViaBrevo({
-          sender: { name: "Lamyae Misbah", email: process.env.MAIL_USER },
+          sender: { name: "Lamyae Misbah", email: mailUser },
           to: [{ email, name }],
-          replyTo: { email: process.env.MAIL_USER, name: "Lamyae Misbah" },
+          replyTo: { email: mailUser, name: "Lamyae Misbah" },
           subject: confirmSubject,
           textContent: confirmText,
           htmlContent: confirmHtml,
@@ -158,8 +207,8 @@ app.post("/api/contact", async (req, res) => {
 
       // 1. Email professionnel envoyé à Lamyae Misbah
       const adminMailPromise = transporter.sendMail({
-        from: `"Portfolio - ${name}" <${process.env.MAIL_USER}>`,
-        to: process.env.MAIL_USER,
+        from: `"Portfolio - ${name}" <${mailUser}>`,
+        to: mailUser,
         replyTo: email,
         subject: adminSubject,
         text: adminText,
@@ -168,9 +217,9 @@ app.post("/api/contact", async (req, res) => {
 
       // 2. Accusé de réception & confirmation automatique et professionnel envoyé au contact
       const confirmationMailPromise = transporter.sendMail({
-        from: `"Lamyae Misbah" <${process.env.MAIL_USER}>`,
+        from: `"Lamyae Misbah" <${mailUser}>`,
         to: email,
-        replyTo: process.env.MAIL_USER,
+        replyTo: mailUser,
         subject: confirmSubject,
         text: confirmText,
         html: confirmHtml,
@@ -184,7 +233,7 @@ app.post("/api/contact", async (req, res) => {
   } catch (err) {
     const e = err as { code?: string; message?: string };
     console.error("[Contact] Erreur lors de l'envoi des e-mails:", err);
-    res.status(500).json({ error: `Envoi impossible pour le moment (${e.code ?? "MAIL_ERROR"}).` });
+    res.status(500).json({ error: e.message || `Envoi impossible pour le moment (${e.code ?? "MAIL_ERROR"}).` });
   }
 });
 
