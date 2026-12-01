@@ -50,7 +50,7 @@ interface SectionsProps {
   onViewAll?: () => void;
 }
 
-export function ExperienceSection({ lang, onPreviewCv, compact = false, onViewAll }: SectionsProps) {
+export function ExperienceSection({ lang, compact = false, onViewAll }: SectionsProps) {
   const { data: apiExp } = useFetch<ApiExperience>("/api/experience");
 
   const experiences = useMemo(() => {
@@ -102,7 +102,7 @@ export function ExperienceSection({ lang, onPreviewCv, compact = false, onViewAl
               </>
             )}
           </h2>
-          <p className="lead" style={{ marginBottom: compact ? "28px" : "60px" }}>
+          <p className="lead" style={{ marginBottom: compact ? "28px" : "44px" }}>
             {compact
               ? (lang === "fr"
                   ? "Synthèse de mes expériences en ingénierie logicielle & IA et de mon cursus d'État à l'ENSAJ."
@@ -111,10 +111,6 @@ export function ExperienceSection({ lang, onPreviewCv, compact = false, onViewAl
                   ? "Détail de mon parcours d'ingénieure, stages en entreprise et engagements associatifs."
                   : "Detailed history of engineering internships, academic milestones, and leadership.")}
           </p>
-
-          {!compact && (
-            <ContextualCvBar lang={lang} defaultDomain="ai" onPreviewCv={onPreviewCv} />
-          )}
         </motion.div>
 
         {compact ? (
