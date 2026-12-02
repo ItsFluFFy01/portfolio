@@ -171,6 +171,9 @@ export default function App() {
             &copy; 2026 {profile.name} &middot; {profile.location[lang]}
           </div>
           <div style={{ display: "flex", gap: "18px" }}>
+            <a href={profile.github} target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)", textDecoration: "none" }}>
+              GitHub
+            </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)", textDecoration: "none" }}>
               LinkedIn
             </a>

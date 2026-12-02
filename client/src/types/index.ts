@@ -17,6 +17,7 @@ export interface ProjectItem {
   featured?: boolean;
   highlight?: LocalizedText;
   image?: string;
+  github?: string;
   link?: { url: string; label: LocalizedText };
   description: LocalizedText;
   tech: string[];

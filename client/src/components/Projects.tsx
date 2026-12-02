@@ -14,8 +14,16 @@ import {
   Star,
   X,
 } from "lucide-react";
+
+function GithubIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.21-1.6-1.21-1.6-.99-.68.07-.66.07-.66 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.73 1.12 2.92 0 4.18-2.54 5.1-4.97 5.37.39.34.74 1.01.74 2.04v3.02c0 .29.18.63.74.53A11 11 0 0 0 12 1.27Z" />
+    </svg>
+  );
+}
 import { useFetch } from "../api";
-import { projectsData, uiCopy } from "../data/portfolioData";
+import { profile, projectsData, uiCopy } from "../data/portfolioData";
 import type { ApiProject, CvProfile, DomainKey, Lang, ProjectFilter, ProjectItem } from "../types";
 import { getProjectTheme } from "../utils/projectThemes";
 import ContextualCvBar from "./ContextualCvBar";
@@ -355,7 +363,17 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                             <ArrowRight size={14} />
                           </button>
 
-                          {p.link ? (
+                          <a
+                            href={p.github ?? profile.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="proj-btn-glass"
+                          >
+                            <GithubIcon size={14} />
+                            <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
+                          </a>
+
+                          {p.link && (
                             <a
                               href={p.link.url}
                               target="_blank"
@@ -365,15 +383,6 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                               <span>{lang === "fr" ? "Article" : "Article"}</span>
                               <ExternalLink size={13} />
                             </a>
-                          ) : (
-                            <button
-                              type="button"
-                              className="proj-btn-glass"
-                              onClick={() => setSelectedProject(p)}
-                            >
-                              <span>{lang === "fr" ? "Détails" : "Details"}</span>
-                              <ExternalLink size={13} />
-                            </button>
                           )}
                         </div>
                       </div>
@@ -462,14 +471,15 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                           <span>{lang === "fr" ? "Voir le projet" : "View project"}</span>
                           <ArrowRight size={14} />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(p)}
+                        <a
+                          href={p.github ?? profile.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="proj-btn-glass"
                         >
-                          <span>{lang === "fr" ? "Détails" : "Details"}</span>
-                          <ExternalLink size={13} />
-                        </button>
+                          <GithubIcon size={14} />
+                          <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
+                        </a>
                       </div>
                     </div>
                   </motion.article>
@@ -489,12 +499,25 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
             </span>
           </div>
 
-          {compact && onViewAll && (
-            <button type="button" onClick={onViewAll} className="proj-btn-gradient" style={{ padding: "12px 26px", fontSize: "14px" }}>
-              <span>{lang === "fr" ? `Voir tous les ${mergedProjects.length} projets` : `Explore all ${mergedProjects.length} projects`}</span>
-              <ArrowRight size={16} />
-            </button>
-          )}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="proj-btn-glass"
+              style={{ padding: "12px 22px", fontSize: "14px" }}
+            >
+              <GithubIcon size={16} />
+              <span>{lang === "fr" ? "Voir mon profil GitHub" : "View GitHub Profile"}</span>
+            </a>
+
+            {compact && onViewAll && (
+              <button type="button" onClick={onViewAll} className="proj-btn-gradient" style={{ padding: "12px 26px", fontSize: "14px" }}>
+                <span>{lang === "fr" ? `Voir tous les ${mergedProjects.length} projets` : `Explore all ${mergedProjects.length} projects`}</span>
+                <ArrowRight size={16} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -719,27 +742,40 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                     </button>
                   </div>
 
-                  {selectedProject.link && (
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
                     <a
-                      href={selectedProject.link.url}
+                      href={selectedProject.github ?? profile.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary"
-                      style={{
-                        padding: "11px 22px",
-                        fontSize: "14px",
-                        fontWeight: 700,
-                        background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`,
-                        boxShadow: `0 8px 24px ${theme.tint}`,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                      }}
+                      className="proj-btn-glass"
+                      style={{ padding: "11px 20px", fontSize: "14px" }}
                     >
-                      <span>{selectedProject.link.label[lang]}</span>
-                      <ExternalLink size={15} />
+                      <GithubIcon size={15} />
+                      <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
                     </a>
-                  )}
+
+                    {selectedProject.link && (
+                      <a
+                        href={selectedProject.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary"
+                        style={{
+                          padding: "11px 22px",
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`,
+                          boxShadow: `0 8px 24px ${theme.tint}`,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "8px",
+                        }}
+                      >
+                        <span>{selectedProject.link.label[lang]}</span>
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             </motion.div>

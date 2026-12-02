@@ -8,6 +8,7 @@ export const profile = {
   email: "misbahlamiae23@gmail.com",
   phone: "+212 660 962 360",
   linkedin: "https://www.linkedin.com/in/lamyae-misbah-5ab274321/",
+  github: "https://github.com/ItsFluFFy01",
   credly: "https://lnkd.in/eQEZRpZx",
   school: {
     fr: "ENSA El Jadida · Cycle Ingénieur 2ITE (Promotion 2027)",
@@ -178,6 +179,7 @@ export const projectsData: ProjectItem[] = [
     id: 1,
     featured: true,
     image: "/pics/project-1.jpg",
+    github: "https://github.com/ItsFluFFy01/Kappa-project",
     title: { fr: "SentimentIQ: Plateforme NLP temps réel", en: "SentimentIQ: Real-Time NLP Platform" },
     date: { fr: "PFA · Mai 2026", en: "PFA · May 2026" },
     tags: ["data", "ai"],
@@ -192,6 +194,7 @@ export const projectsData: ProjectItem[] = [
     id: 8,
     featured: true,
     image: "/pics/project-8.jpg",
+    github: "https://github.com/ItsFluFFy01/sakinamind",
     title: { fr: "SakinaMind: Orientation psychologique par IA", en: "SakinaMind: AI Mental Wellness Platform" },
     date: { fr: "Stage Generovo · Juil.–Août 2026", en: "Generovo Internship · Jul.–Aug. 2026" },
     tags: ["ai", "dev"],
@@ -206,6 +209,7 @@ export const projectsData: ProjectItem[] = [
     id: 4,
     featured: true,
     image: "/pics/project-4.jpg",
+    github: "https://github.com/ItsFluFFy01/OracleBench-AI",
     title: { fr: "OracleBench-AI: Benchmark d'oracles Blockchain", en: "OracleBench-AI: Blockchain Oracle Benchmark" },
     date: { fr: "Projet d'équipe · Oct.–Déc. 2026", en: "Team Project · Oct.–Dec. 2026" },
     tags: ["ai", "dev"],
@@ -220,6 +224,7 @@ export const projectsData: ProjectItem[] = [
     id: 5,
     featured: true,
     image: "/pics/project-5.jpg",
+    github: "https://github.com/ItsFluFFy01/SimCassandra",
     link: {
       url: "https://www.sciencedirect.com/science/article/pii/S2352711026006746",
       label: { fr: "Lire l’article (ScienceDirect)", en: "Read article (ScienceDirect)" },
@@ -261,6 +266,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 6,
     image: "/pics/project-6.jpg",
+    github: "https://github.com/ItsFluFFy01/BI-Project",
     title: { fr: "BI : Entrepôt de données hospitalier", en: "BI: Hospital Data Warehouse" },
     date: { fr: "Oct.–Déc. 2025", en: "Oct.–Dec. 2025" },
     tags: ["data"],
@@ -285,6 +291,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 9,
     image: "/pics/project-9.jpg",
+    github: "https://github.com/ItsFluFFy01/BillProMobile-Projet",
     title: { fr: "BillPro: Application Android de facturation", en: "BillPro: Android Invoicing Application" },
     date: { fr: "Oct.–Déc. 2025", en: "Oct.–Dec. 2025" },
     tags: ["dev"],
@@ -321,6 +328,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 12,
     image: "/pics/project-12.jpg",
+    github: "https://github.com/ItsFluFFy01/bibliotheque",
     title: { fr: "Gestion de bibliothèque (Mobile)", en: "Library Management Mobile App" },
     date: { fr: "Mai–Juin 2026", en: "May–Jun. 2026" },
     tags: ["dev"],
@@ -333,6 +341,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 13,
     image: "/pics/project-13.jpg",
+    github: "https://github.com/ItsFluFFy01/RestaurantReservation",
     title: { fr: "Réservation de restaurant (.NET)", en: "Restaurant Reservation Platform (.NET)" },
     date: { fr: "Avril–Mai 2026", en: "Apr.–May 2026" },
     tags: ["dev"],
@@ -345,6 +354,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 14,
     image: "/pics/project-14.jpg",
+    github: "https://github.com/ItsFluFFy01/propfa",
     title: { fr: "Attestations & Signatures Électroniques", en: "Digital Signatures & Student Certificates" },
     date: { fr: "PFA 1ère année · Mai 2025", en: "1st-Year PFA · May 2025" },
     tags: ["dev"],

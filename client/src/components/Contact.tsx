@@ -151,8 +151,13 @@ export default function Contact({ lang }: { lang: Lang }) {
                 <Send size={15} />
                 <span>{status === "sending" ? uiCopy.contact.sendingBtn[lang] : uiCopy.contact.sendBtn[lang]}</span>
               </button>
-              <a href="#cv" style={{ fontSize: "13.5px", color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
-                {lang === "fr" ? "Voir les CVs (Data · IA · Dev) →" : "Browse CVs (Data · AI · Dev) →"}
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                style={{ fontSize: "13.5px", color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}
+              >
+                {lang === "fr" ? "Voir mon profil GitHub →" : "View GitHub Profile →"}
               </a>
             </div>
 
