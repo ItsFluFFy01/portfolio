@@ -363,15 +363,17 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                             <ArrowRight size={14} />
                           </button>
 
-                          <a
-                            href={p.github ?? profile.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="proj-btn-glass"
-                          >
-                            <GithubIcon size={14} />
-                            <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
-                          </a>
+                          {p.github && (
+                            <a
+                              href={p.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="proj-btn-glass"
+                            >
+                              <GithubIcon size={14} />
+                              <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
+                            </a>
+                          )}
 
                           {p.link && (
                             <a
@@ -471,15 +473,17 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                           <span>{lang === "fr" ? "Voir le projet" : "View project"}</span>
                           <ArrowRight size={14} />
                         </button>
-                        <a
-                          href={p.github ?? profile.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="proj-btn-glass"
-                        >
-                          <GithubIcon size={14} />
-                          <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
-                        </a>
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="proj-btn-glass"
+                          >
+                            <GithubIcon size={14} />
+                            <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </motion.article>
@@ -743,16 +747,18 @@ export default function Projects({ lang, activeTrack, onPreviewCv, compact = fal
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <a
-                      href={selectedProject.github ?? profile.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="proj-btn-glass"
-                      style={{ padding: "11px 20px", fontSize: "14px" }}
-                    >
-                      <GithubIcon size={15} />
-                      <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
-                    </a>
+                    {selectedProject.github && (
+                      <a
+                        href={selectedProject.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proj-btn-glass"
+                        style={{ padding: "11px 20px", fontSize: "14px" }}
+                      >
+                        <GithubIcon size={15} />
+                        <span>{lang === "fr" ? "Voir sur GitHub" : "View on GitHub"}</span>
+                      </a>
+                    )}
 
                     {selectedProject.link && (
                       <a

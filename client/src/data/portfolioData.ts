@@ -304,6 +304,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: 10,
     image: "/pics/project-10.jpg",
+    github: "https://github.com/ItsFluFFy01",
     title: { fr: "Gestion de cinéma & Billetterie QR", en: "Cinema Management & QR Ticketing" },
     date: { fr: "Oct.–Déc. 2025", en: "Oct.–Dec. 2025" },
     tags: ["dev"],
