@@ -36,6 +36,8 @@ export interface ExperienceItem {
   id: number;
   title: LocalizedText;
   company: string;
+  companySubtitle?: LocalizedText;
+  logo?: string;
   location: LocalizedText;
   date: LocalizedText;
   domain: DomainKey;

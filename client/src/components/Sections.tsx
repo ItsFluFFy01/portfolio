@@ -3,14 +3,19 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
+  Brain,
   BrainCircuit,
   Briefcase,
+  Calendar,
   Code2,
   Database,
   ExternalLink,
   Globe,
   GraduationCap,
+  Laptop,
   Layers,
+  MapPin,
+  Rocket,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -144,9 +149,26 @@ export function ExperienceSection({ lang, compact = false, onViewAll }: Sections
                   >
                     <span className={`timeline-dot timeline-dot-${e.domain}`} />
                     <div className="timeline-card-top">
-                      <span className={`tag tag-${e.domain}`}>
-                        {e.company}
-                      </span>
+                      <div className="exp-company-head">
+                        {e.logo && (
+                          <div className={`exp-showcase-logo-box exp-showcase-logo-box-sm exp-showcase-logo-${e.domain}`}>
+                            <img
+                              src={e.logo}
+                              alt={`Logo ${e.company}`}
+                              className={`exp-showcase-logo-img exp-showcase-logo-img-${e.domain}`}
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <div className="exp-compact-company">{e.company}</div>
+                          {e.companySubtitle && (
+                            <span className={`tag tag-${e.domain}`} style={{ fontSize: "11px", padding: "2px 8px" }}>
+                              {e.companySubtitle[lang]}
+                            </span>
+                          )}
+                        </div>
+                      </div>
                       <span className="mono timeline-meta">
                         {e.date[lang]} · {e.location[lang]}
                       </span>
@@ -271,52 +293,124 @@ export function ExperienceSection({ lang, compact = false, onViewAll }: Sections
           <div className="exp-page-stack">
             {/* BLOCK 1: Separated Industry Experiences */}
             <div className="exp-page-block">
-              <div className="exp-col-header">
-                <div className="exp-col-title-wrap">
-                  <span className="exp-col-icon exp-col-icon-ai">
-                    <Briefcase size={16} />
+              <div className="exp-showcase-headbar">
+                <div className="exp-showcase-title-group">
+                  <span className="exp-showcase-main-icon">
+                    <Briefcase size={20} />
                   </span>
-                  <h3 className="h3" style={{ fontSize: "20px", margin: 0 }}>
-                    {uiCopy.experience.expTitle[lang]}
-                  </h3>
+                  <span className="exp-showcase-vbar" aria-hidden="true" />
+                  <div>
+                    <h3 className="exp-showcase-h3">
+                      {lang === "fr" ? (
+                        <>
+                          Expériences en <span className="exp-showcase-accent">entreprise</span>
+                        </>
+                      ) : (
+                        <>
+                          Industry <span className="exp-showcase-accent">Experience</span>
+                        </>
+                      )}
+                    </h3>
+                    <p className="exp-showcase-sub">
+                      {lang === "fr"
+                        ? "Deux stages enrichissants au cœur de l'innovation"
+                        : "Two impactful internships at the heart of innovation"}
+                    </p>
+                  </div>
                 </div>
-                <span className="exp-count-pill">
-                  {experiences.length} {lang === "fr" ? "stages" : "internships"}
+                <span className="exp-showcase-count">
+                  <Briefcase size={14} />
+                  <span>
+                    {experiences.length} {lang === "fr" ? "stages" : "internships"}
+                  </span>
                 </span>
               </div>
 
               <div className="exp-page-grid-2">
-                {experiences.map((e, idx) => (
-                  <motion.article
-                    key={e.id}
-                    className={`card timeline-card timeline-card-${e.domain} exp-clean-card`}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    whileHover={{ y: -4 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.4, delay: idx * 0.08, ease: EASE_OUT }}
-                  >
-                    <div className="timeline-card-top">
-                      <span className={`tag tag-${e.domain}`}>{e.company}</span>
-                      <span className="mono timeline-meta">
-                        {e.date[lang]} · {e.location[lang]}
-                      </span>
-                    </div>
-                    <h4 className="h3" style={{ fontSize: "18.5px", margin: "8px 0 10px" }}>{e.title[lang]}</h4>
+                {experiences.map((e, idx) => {
+                  const bulletIcons = e.domain === "ai" ? [Brain, Rocket] : [Laptop, Database];
+                  return (
+                    <motion.article
+                      key={e.id}
+                      className={`exp-showcase-card exp-showcase-card-${e.domain}`}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      whileHover={{ y: -4 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.4, delay: idx * 0.08, ease: EASE_OUT }}
+                    >
+                      <span className="exp-showcase-glow" aria-hidden="true" />
 
-                    <ul className="exp-clean-bullets">
-                      {e.highlights[lang].slice(0, 2).map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                      <div className="exp-showcase-company-row">
+                        {e.logo && (
+                          <div className={`exp-showcase-logo-box exp-showcase-logo-${e.domain}`}>
+                            <img
+                              src={e.logo}
+                              alt={`Logo ${e.company}`}
+                              className={`exp-showcase-logo-img exp-showcase-logo-img-${e.domain}`}
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                        <div className="exp-showcase-company-info">
+                          <div className="exp-showcase-company-name">{e.company}</div>
+                          {e.companySubtitle && (
+                            <span className={`exp-showcase-company-pill exp-showcase-pill-${e.domain}`}>
+                              {e.companySubtitle[lang]}
+                            </span>
+                          )}
+                          <div className="exp-showcase-meta-row">
+                            <span>
+                              <Calendar size={13} />
+                              {e.date[lang]}
+                            </span>
+                            <span className="exp-meta-sep" aria-hidden="true">|</span>
+                            <span>
+                              <MapPin size={13} />
+                              {e.location[lang]}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
 
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "auto", paddingTop: "10px" }}>
-                      {e.tech.map((t, tIdx) => (
-                        <TechChip key={t} label={t} index={tIdx} />
-                      ))}
-                    </div>
-                  </motion.article>
-                ))}
+                      <div className="exp-showcase-role-row">
+                        <span className={`exp-role-bar exp-role-bar-${e.domain}`} aria-hidden="true" />
+                        <h4 className="exp-showcase-role">{e.title[lang]}</h4>
+                      </div>
+
+                      <div className="exp-showcase-bullets">
+                        {e.highlights[lang].slice(0, 2).map((item, bIdx) => {
+                          const BulletIcon = bulletIcons[bIdx % bulletIcons.length];
+                          return (
+                            <div key={item} className="exp-showcase-bullet">
+                              <span className={`exp-bullet-icon-box exp-bullet-icon-${e.domain}`}>
+                                <BulletIcon size={16} />
+                              </span>
+                              <p>{item}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="exp-showcase-footer">
+                        <div className="exp-showcase-tech-list">
+                          {e.tech.map((t) => (
+                            <span key={t} className={`exp-showcase-tech exp-showcase-tech-${e.domain}`}>
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        <a
+                          href="/projects"
+                          className={`exp-showcase-arrow exp-showcase-arrow-${e.domain}`}
+                          aria-label={lang === "fr" ? "Voir les projets associés" : "View related projects"}
+                        >
+                          <ArrowRight size={15} />
+                        </a>
+                      </div>
+                    </motion.article>
+                  );
+                })}
               </div>
             </div>
 
